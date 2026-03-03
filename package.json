@@ -1,0 +1,78 @@
+{
+  "name": "terminal-browser",
+  "version": "1.0.0",
+  "description": "A custom, hacker-esque minimalist browser",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "server": "node server.js",
+    "dev-with-server": "concurrently \"npm run server\" \"npm run dev\"",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win",
+    "build-all": "electron-builder --win --x64 --ia32"
+  },
+  "keywords": ["browser", "minimalist", "hacker", "electron"],
+  "author": "Cascade",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^25.9.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "build": {
+    "appId": "com.terminal.browser",
+    "productName": "Terminal Browser",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "browser-view.html",
+      "new-tab.html",
+      "hacker-game.html",
+      "offline-test.html",
+      "icon.ico",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "new-tab.html",
+        "to": "new-tab.html"
+      },
+      {
+        "from": "hacker-game.html", 
+        "to": "hacker-game.html"
+      },
+      {
+        "from": "icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "ia32"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Terminal Browser"
+    },
+    "portable": {
+      "artifactName": "Terminal-Browser-Portable-${version}.${ext}"
+    }
+  }
+}
